@@ -45,14 +45,14 @@ pub fn part_two() {
     println!("The result is: {}", sum);
 }
 
-pub fn part_one_functional() {
+pub fn _part_one_functional() {
     let mut heap1: BinaryHeap<i32>= std::collections::BinaryHeap::new();
     let mut heap2: BinaryHeap<i32>= std::collections::BinaryHeap::new();
     let file = fs::read_to_string("./1.txt").unwrap();
 
     file.lines()
         .into_iter()
-        .map(|line| split_parse(line))
+        .map(|line| _split_parse(line))
         .for_each(|(n1, n2)| {
             heap1.push(n1);
             heap2.push(n2);
@@ -68,7 +68,7 @@ pub fn part_one_functional() {
     
 }
 
-fn split_parse(line: &str) -> (i32, i32) {
+fn _split_parse(line: &str) -> (i32, i32) {
     let s = line.split("   ").collect::<Vec<&str>>();
     let n1 =  s.get(0).unwrap().parse::<i32>().unwrap();
     let n2 =  s.get(1).unwrap().parse::<i32>().unwrap();

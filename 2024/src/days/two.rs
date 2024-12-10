@@ -1,4 +1,4 @@
-use std::{fs, path::Iter};
+use std::fs;
 
 pub fn part_one() {
     let file = fs::read_to_string("./2.txt").unwrap();
@@ -19,8 +19,8 @@ pub fn part_two() {
         .into_iter()
         .map(|line| line.split_whitespace())
         .map(|line| line.map(|split| split.parse::<i32>().unwrap()))
-        .map(|nums| nums.map(|num| (Direction::NONE, num, true)))
-        .map(|nums| check2(nums))
+        //.map(|nums| nums.map(|num| (Direction::NONE, num, true)))
+        .map(|mut nums|  check2(&mut nums))
         .filter(|report| *report)
         .count();
     println!("The Answer is {}", x);
@@ -44,8 +44,20 @@ fn check((dir, last ): (Direction, i32), (_, current): (Direction, i32)) -> (Dir
     } 
 }
 
-fn check2(nums: impl Iterator) -> bool {
-    true
+fn check2<I>(nums: &mut I) -> bool where I: Iterator<Item = i32> {
+    let nums_copy = nums.collect::<Vec<i32>>();
+    let size = nums_copy.len();
+    return (0..size).into_iter().filter(|num| check_without( nums_copy.iter(), &num)).any(|_| true);
+}
+
+fn check_without<'a>(nums: impl Iterator<Item = &'a i32>, n: &usize) -> bool{
+    nums.enumerate()
+        .filter(|&(i, _)| i!=*n)
+        .map(|(_, elt)| elt)
+        .map(|num| (Direction::NONE, *num))
+        .reduce(|acc, num| check(acc, num))
+        .filter(|report| report.0 != Direction::ERROR)
+        .is_some()
 }
 
 #[derive(PartialEq, Eq)]
