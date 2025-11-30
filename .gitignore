@@ -1,2 +1,4 @@
 2024/target/
+2025/target/
 2024/.idea/
+**/[0-9]*.txt
