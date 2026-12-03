@@ -1,6 +1,6 @@
 use std::{collections::HashMap};
 
-fn main() {
+pub fn main() {
     let input = include_str!("../inputs/1.txt");
     let mut list = parse_input(input);
     part_one(&mut list);
